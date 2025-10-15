@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D3 Interactive Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- D3.js Library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Interactive Data Dashboard</h1>
+        <div class="file-upload-container">
+            <label for="file-upload" class="upload-button">Upload JSON Data</label>
+            <input type="file" id="file-upload" accept=".json">
+            <span id="file-name"></span>
+        </div>
+    </header>
+
+    <div id="dimension-selection" style="display: none;">
+        <div class="selection-panel">
+            <h2>Select Dimensions for Visualization</h2>
+            
+            <div class="chart-dimension">
+                <h3>Radial Bar Chart</h3>
+                <div class="dimension-options">
+                    <div>
+                        <label for="radial-category">Category:</label>
+                        <select id="radial-category"></select>
+                    </div>
+                    <div>
+                        <label for="radial-value">Value:</label>
+                        <select id="radial-value"></select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-dimension">
+                <h3>Chord Diagram</h3>
+                <div class="dimension-options">
+                    <div>
+                        <label for="chord-source">Source:</label>
+                        <select id="chord-source"></select>
+                    </div>
+                    <div>
+                        <label for="chord-target">Target:</label>
+                        <select id="chord-target"></select>
+                    </div>
+                    <div>
+                        <label for="chord-value">Value:</label>
+                        <select id="chord-value"></select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-dimension">
+                <h3>Force-Directed Graph</h3>
+                <div class="dimension-options">
+                    <div>
+                        <label for="force-nodes">Nodes:</label>
+                        <select id="force-nodes"></select>
+                    </div>
+                    <div>
+                        <label for="force-links">Links:</label>
+                        <select id="force-links"></select>
+                    </div>
+                    <div>
+                        <label for="force-strength">Strength (optional):</label>
+                        <select id="force-strength"></select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-dimension">
+                <h3>Sunburst Chart</h3>
+                <div class="dimension-options">
+                    <div>
+                        <label>Hierarchy Levels:</label>
+                        <div id="sunburst-levels" class="level-selection">
+                            <!-- Will be dynamically populated -->
+                        </div>
+                        <button id="add-sunburst-level">+ Add Level</button>
+                    </div>
+                    <div>
+                        <label for="sunburst-value">Value:</label>
+                        <select id="sunburst-value"></select>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="generate-dashboard" class="action-button">Generate Dashboard</button>
+        </div>
+    </div>
+
+    <main id="dashboard" style="display: none;">
+        <div class="visualization-container">
+            <div class="vis-panel" id="radial-bar-container">
+                <h3>Radial Bar Chart</h3>
+                <div id="radial-bar-chart"></div>
+            </div>
+            
+            <div class="vis-panel" id="chord-container">
+                <h3>Chord Diagram</h3>
+                <div id="chord-diagram"></div>
+            </div>
+            
+            <div class="vis-panel" id="force-container">
+                <h3>Force-Directed Graph</h3>
+                <div id="force-directed-graph"></div>
+            </div>
+            
+            <div class="vis-panel" id="sunburst-container">
+                <h3>Sunburst Chart</h3>
+                <div id="sunburst-chart"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="filter-panel">
+                <h3>Filters</h3>
+                <div id="filter-options">
+                    <!-- Will be populated dynamically -->
+                </div>
+            </div>
+            <button id="reset-filters" class="action-button">Reset All Filters</button>
+        </div>
+    </main>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/radial_bar.js"></script>
+    <script src="js/chord.js"></script>
+    <script src="js/force_directed.js"></script>
+    <script src="js/sunburst.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
